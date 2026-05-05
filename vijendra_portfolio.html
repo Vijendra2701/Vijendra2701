@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijendra Kumawat — WordPress Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --wp-blue: #0073aa;
+    --wp-dark: #23282d;
+    --wp-accent: #00b9eb;
+    --bg: #0e0e12;
+    --bg2: #16161c;
+    --bg3: #1e1e26;
+    --card: #1a1a22;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f0f5;
+    --muted: #888898;
+    --gold: #f5c842;
+    --teal: #00c9a7;
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,14,18,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--wp-accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5%;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,115,170,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,201,167,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,115,170,0.15);
+    border: 1px solid rgba(0,115,170,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--wp-accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 .name-highlight {
+    background: linear-gradient(135deg, #00b9eb, #00c9a7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--wp-blue), var(--wp-accent));
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 30px rgba(0,115,170,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,115,170,0.5); }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 32px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    background: transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem;
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--teal); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .avatar-ring {
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,115,170,0.3), rgba(0,201,167,0.2));
+    padding: 4px;
+    position: relative;
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute; inset: -16px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,185,235,0.2);
+    animation: spin 20s linear infinite;
+  }
+  .avatar-ring::after {
+    content: '';
+    position: absolute; inset: -32px;
+    border-radius: 50%;
+    border: 1px dashed rgba(0,201,167,0.1);
+    animation: spin 30s linear infinite reverse;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--wp-accent);
+    letter-spacing: -0.05em;
+  }
+  .tech-badge {
+    position: absolute;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tech-badge.wp { top: 30px; right: -20px; color: var(--wp-accent); }
+  .tech-badge.woo { bottom: 60px; right: -30px; color: var(--gold); }
+  .tech-badge.js { bottom: 20px; left: -20px; color: #f7df1e; }
+  .tech-badge.php { top: 80px; left: -30px; color: #8993be; }
+
+  /* SECTION COMMON */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--wp-accent);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5%;
+    align-items: start;
+  }
+  .info-cards { display: grid; gap: 1rem; }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .info-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: rgba(0,115,170,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .info-key { font-size: 0.75rem; color: var(--muted); margin-bottom: 3px; }
+  .info-val { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: rgba(0,185,235,0.3); transform: translateY(-4px); }
+  .skill-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 1rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .tag:hover { background: rgba(0,185,235,0.1); border-color: rgba(0,185,235,0.3); }
+  .tag.primary { background: rgba(0,115,170,0.15); border-color: rgba(0,115,170,0.3); color: var(--wp-accent); }
+
+  /* EXPERIENCE */
+  .experience { background: var(--bg2); }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: linear-gradient(180deg, var(--wp-blue), var(--teal));
+    border-radius: 4px 0 0 4px;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .exp-company { color: var(--wp-accent); font-size: 0.95rem; font-weight: 500; }
+  .exp-badge {
+    background: rgba(0,201,167,0.12);
+    border: 1px solid rgba(0,201,167,0.25);
+    color: var(--teal);
+    border-radius: 100px;
+    padding: 6px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .exp-list { list-style: none; display: grid; gap: 0.9rem; }
+  .exp-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.92rem;
+    color: #b0b0c0;
+    line-height: 1.6;
+  }
+  .exp-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .portfolio-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex; flex-direction: column;
+    gap: 1rem;
+  }
+  .portfolio-card:hover { border-color: rgba(0,185,235,0.35); transform: translateY(-4px); }
+  .portfolio-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(0,185,235,0.12);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .portfolio-url {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .portfolio-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.78rem;
+    color: var(--wp-accent);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: auto;
+    transition: gap 0.2s;
+  }
+  .portfolio-link:hover { gap: 10px; }
+  .portfolio-link::after { content: '→'; }
+
+  /* EDUCATION */
+  .education { background: var(--bg2); }
+  .edu-timeline { display: grid; gap: 1.5rem; }
+  .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .edu-card:hover { border-color: rgba(0,185,235,0.25); }
+  .edu-degree {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .edu-inst { font-size: 0.88rem; color: var(--muted); }
+  .edu-year {
+    background: rgba(0,115,170,0.15);
+    border: 1px solid rgba(0,115,170,0.25);
+    color: var(--wp-accent);
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .edu-score {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--teal);
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 3rem;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--wp-blue), var(--wp-accent), var(--teal));
+  }
+  .contact-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-items { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .contact-item a { color: var(--wp-accent); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(0,115,170,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  footer span { color: var(--teal); }
+
+  /* DECLARATION */
+  .declaration {
+    background: rgba(0,115,170,0.06);
+    border: 1px solid rgba(0,115,170,0.15);
+    border-radius: var(--radius);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 3rem auto 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .declaration strong { color: var(--text); font-style: normal; }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { order: -1; }
+    .avatar-ring { width: 220px; height: 220px; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-btns { justify-content: center; }
+    .hero-stats { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .edu-card { grid-template-columns: 1fr; }
+    .tech-badge { display: none; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">VK<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Available for freelance & full-time</div>
+    <h1>
+      Hello, I'm<br>
+      <span class="name-highlight">Vijendra Kumawat</span>
+    </h1>
+    <p class="hero-desc">
+      A passionate WordPress Developer with 3 years of experience crafting high-performance websites, WooCommerce stores, and custom digital experiences.
+    </p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3<span>+</span></div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">13<span>+</span></div>
+        <div class="stat-label">Live Projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Technologies</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">VK</div>
+    </div>
+    <div class="tech-badge wp">⚡ WordPress</div>
+    <div class="tech-badge woo">🛒 WooCommerce</div>
+    <div class="tech-badge js">JS / jQuery</div>
+    <div class="tech-badge php">PHP Dev</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">Personal Details</div>
+  <p class="section-sub">A Computer Science graduate from RTU with a drive to create clean, scalable WordPress solutions for businesses around the world.</p>
+  <div class="about-grid">
+    <div>
+      <p style="color: var(--muted); line-height: 1.85; font-size: 0.97rem; margin-bottom: 1.5rem;">
+        Aspiring to work with an organization that offers a responsible position where I can learn skills to effectively deliver towards contributing to the organization's aspirations and also enhance my personal growth through continual upgrading of knowledge.
+      </p>
+      <p style="color: var(--muted); line-height: 1.85; font-size: 0.97rem;">
+        I specialize in building WordPress websites from scratch — from custom themes and Elementor builds to complex WooCommerce integrations. I take pride in delivering mobile-responsive, SEO-friendly, and performant solutions.
+      </p>
+    </div>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">👤</div>
+        <div>
+          <div class="info-key">Full Name</div>
+          <div class="info-val">Vijendra Kumawat</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🎂</div>
+        <div>
+          <div class="info-key">Date of Birth</div>
+          <div class="info-val">9th July, 2001</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-key">Location</div>
+          <div class="info-val">Jaipur, Rajasthan, India</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div>
+          <div class="info-key">Email</div>
+          <div class="info-val"><a href="mailto:kumawatvijay901@gmail.com" style="color: var(--wp-accent); text-decoration: none;">kumawatvijay901@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-key">Phone</div>
+          <div class="info-val">+91 9358460371</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💍</div>
+        <div>
+          <div class="info-key">Marital Status</div>
+          <div class="info-val">Unmarried</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🌐</div>
+        <div>
+          <div class="info-key">Languages</div>
+          <div class="info-val">Hindi &amp; English</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <div class="section-title">Technical Skills</div>
+  <p class="section-sub">A well-rounded toolkit for building powerful web experiences — from pixel-perfect frontend to reliable backend integrations.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-category">CMS & Page Builders</div>
+      <div class="skill-tags">
+        <span class="tag primary">WordPress</span>
+        <span class="tag primary">Elementor</span>
+        <span class="tag primary">WooCommerce</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Frontend Technologies</div>
+      <div class="skill-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">jQuery</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Backend</div>
+      <div class="skill-tags">
+        <span class="tag">PHP</span>
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">Java</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Tools & Environment</div>
+      <div class="skill-tags">
+        <span class="tag">VS Code</span>
+        <span class="tag">Notepad++</span>
+        <span class="tag">Dev-C++</span>
+        <span class="tag">Turbo</span>
+        <span class="tag">Windows OS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">WordPress Expertise</div>
+      <div class="skill-tags">
+        <span class="tag">Theme Customization</span>
+        <span class="tag">Plugin Config</span>
+        <span class="tag">Payment Gateways</span>
+        <span class="tag">Third-party APIs</span>
+        <span class="tag">SEO Optimization</span>
+        <span class="tag">Performance</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Training Completed</div>
+      <div class="skill-tags">
+        <span class="tag primary">C Training — SOLOLERAN</span>
+        <span class="tag primary">C++ Training — SOLOLERAN</span>
+        <span class="tag primary">Java Training — SOLOLERAN</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">My Journey</div>
+  <div class="section-title">Professional Experience</div>
+  <p class="section-sub">3 years of hands-on WordPress development — building, customizing, and maintaining real-world digital products.</p>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">WordPress Developer</div>
+        <div class="exp-company">Self-Employed / Freelance WordPress Professional</div>
+      </div>
+      <div class="exp-badge">3 Years · 2022 – Present</div>
+    </div>
+    <ul class="exp-list">
+      <li>Developed and customized WordPress websites including business websites, blogs, and portfolio sites using Elementor Page Builder.</li>
+      <li>Built and managed WooCommerce stores, including product setup, checkout customization, and basic store optimization.</li>
+      <li>Performed theme customization, plugin configuration, and custom UI enhancements tailored to client specifications.</li>
+      <li>Optimized websites for performance, SEO, and mobile responsiveness across all devices and screen sizes.</li>
+      <li>Integrated WooCommerce payment gateways and other third-party APIs for extended functionality.</li>
+      <li>Handled regular website updates, maintenance, and bug fixes as per client requirements and project timelines.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">Live Projects</div>
+  <div class="section-title">My Portfolio</div>
+  <p class="section-sub">A selection of real WordPress websites I've built and delivered for clients across different industries and countries.</p>
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">01</div>
+      <div class="portfolio-url">autogenix.com.au</div>
+      <a href="https://autogenix.com.au/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">02</div>
+      <div class="portfolio-url">integropharmacy.co.uk</div>
+      <a href="https://integropharmacy.co.uk/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">03</div>
+      <div class="portfolio-url">pebbletecpoolsindonesia.com</div>
+      <a href="https://pebbletecpoolsindonesia.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">04</div>
+      <div class="portfolio-url">1pm.ai</div>
+      <a href="https://1pm.ai/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">05</div>
+      <div class="portfolio-url">makeolix.com</div>
+      <a href="https://www.makeolix.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">06</div>
+      <div class="portfolio-url">vrittivogue.com</div>
+      <a href="https://vrittivogue.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">07</div>
+      <div class="portfolio-url">yellowbricksolution.com</div>
+      <a href="https://yellowbricksolution.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">08</div>
+      <div class="portfolio-url">waxwicksnmore.co.uk</div>
+      <a href="https://waxwicksnmore.co.uk/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">09</div>
+      <div class="portfolio-url">maitreyeevarma.com</div>
+      <a href="https://maitreyeevarma.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">10</div>
+      <div class="portfolio-url">newgenproperty.com</div>
+      <a href="https://newgenproperty.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-num">11</div>
+      <div class="portfolio-url">truabstract.com</div>
+      <a href="https://truabstract.com/" target="_blank" class="portfolio-link">Visit Site</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+  <p class="section-sub">Strong foundation in Computer Science Engineering, with solid academic roots across all levels.</p>
+  <div class="edu-timeline">
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">B.Tech — Computer Science &amp; Engineering</div>
+        <div class="edu-inst">SMCET, Phagi, Jaipur · Rajasthan Technical University (RTU)</div>
+        <div class="edu-score">Graduated 2022</div>
+      </div>
+      <div class="edu-year">2022</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">12th Grade — Science &amp; Mathematics</div>
+        <div class="edu-inst">SVM Dhaniboraj · Rajasthan Board of Secondary Education (RBSE)</div>
+        <div class="edu-score">57% · 2018</div>
+      </div>
+      <div class="edu-year">2018</div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">10th Grade</div>
+        <div class="edu-inst">Surya Public Senior Secondary School, Rojari · RBSE</div>
+        <div class="edu-score">69% · 2016</div>
+      </div>
+      <div class="edu-year">2016</div>
+    </div>
+  </div>
+
+  <div class="declaration">
+    <strong>Declaration:</strong> I, Vijendra Kumawat, hereby declare that all the above-mentioned information is true to the best of my knowledge.<br>
+    <strong>Place:</strong> Jaipur &nbsp;|&nbsp; <strong>Date:</strong> 10/01/2026
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box">
+    <div class="section-label" style="margin-bottom: 0.5rem;">Let's Connect</div>
+    <h3>Get in Touch</h3>
+    <p>Whether you have a project in mind or just want to say hello — my inbox is always open.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <a href="mailto:kumawatvijay901@gmail.com">kumawatvijay901@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <span style="color: var(--text);">+91 9358460371</span>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <span style="color: var(--text);">Jaipur, Rajasthan</span>
+      </div>
+    </div>
+    <a href="mailto:kumawatvijay901@gmail.com" class="btn-primary">Send me an Email</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Crafted with ❤️ by <span>Vijendra Kumawat</span> &nbsp;·&nbsp; WordPress Developer &nbsp;·&nbsp; © 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
